@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="FinancialTrackerDataAccessLibrary/FinancialTrackerDataAccessLibrary.csproj" Id="a653a18c-5526-477b-ad2d-efdc4c0ed4d1" />
+  <Project Path="FinancialTrackerDBProject/FinancialTrackerDBProject.sqlproj" Id="c04855ee-14c1-470f-8e4d-0bef20b1a9af">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>

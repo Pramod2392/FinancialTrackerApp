@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Operations Version="1.0" xmlns="http://schemas.microsoft.com/sqlserver/dac/Serialization/2012/02">
+  <Operation Name="Rename Refactor" Key="77066e27-8263-49c2-8443-1895465d55b9" ChangeDateTime="12/23/2025 10:10:18">
+    <Property Name="ElementName" Value="[dbo].[ExpenseType].[Type]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[ExpenseType]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="Name" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="f9e6abd7-ecdf-4dd7-a4f7-1f16c57e407c" ChangeDateTime="12/23/2025 10:10:30">
+    <Property Name="ElementName" Value="[dbo].[SubExpense].[Type]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[SubExpense]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="Name" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="95f958cb-1aef-4241-b30a-49cc86537e78" ChangeDateTime="12/23/2025 10:13:25">
+    <Property Name="ElementName" Value="[dbo].[Income].[Type]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Income]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="Name" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="75b3e74a-4bf8-4cfd-a811-0849e1675453" ChangeDateTime="12/23/2025 10:26:45">
+    <Property Name="ElementName" Value="[dbo].[Credit].[Date]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Credit]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="CreatedDate" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="fe149981-4978-43bf-b034-20e6e4e00b3b" ChangeDateTime="12/24/2025 07:00:05">
+    <Property Name="ElementName" Value="[dbo].[Expense]" />
+    <Property Name="ElementType" Value="SqlTable" />
+    <Property Name="ParentElementName" Value="[dbo]" />
+    <Property Name="ParentElementType" Value="SqlSchema" />
+    <Property Name="NewName" Value="[MExpense]" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="9c43c95d-3d93-4d95-af63-1c1227ff7a7b" ChangeDateTime="12/24/2025 07:00:29">
+    <Property Name="ElementName" Value="[dbo].[SubExpense]" />
+    <Property Name="ElementType" Value="SqlTable" />
+    <Property Name="ParentElementName" Value="[dbo]" />
+    <Property Name="ParentElementType" Value="SqlSchema" />
+    <Property Name="NewName" Value="[MSubExpense]" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="e1e4fab3-f811-4287-8275-6b13e3d0e367" ChangeDateTime="12/24/2025 07:00:56">
+    <Property Name="ElementName" Value="[dbo].[Income]" />
+    <Property Name="ElementType" Value="SqlTable" />
+    <Property Name="ParentElementName" Value="[dbo]" />
+    <Property Name="ParentElementType" Value="SqlSchema" />
+    <Property Name="NewName" Value="[MIncome]" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="e3754416-dd2c-40be-811b-20fe79d3f6c6" ChangeDateTime="12/24/2025 07:01:11">
+    <Property Name="ElementName" Value="[dbo].[SubIncome]" />
+    <Property Name="ElementType" Value="SqlTable" />
+    <Property Name="ParentElementName" Value="[dbo]" />
+    <Property Name="ParentElementType" Value="SqlSchema" />
+    <Property Name="NewName" Value="[MSubIncome]" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="45b946b6-b61b-4a1c-91d0-22a9908ece49" ChangeDateTime="12/24/2025 07:01:29">
+    <Property Name="ElementName" Value="[dbo].[Investment]" />
+    <Property Name="ElementType" Value="SqlTable" />
+    <Property Name="ParentElementName" Value="[dbo]" />
+    <Property Name="ParentElementType" Value="SqlSchema" />
+    <Property Name="NewName" Value="[MInvestment]" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="f08746f3-4a48-4f50-bf27-124da07a74cf" ChangeDateTime="12/24/2025 07:01:48">
+    <Property Name="ElementName" Value="[dbo].[InvestmentType]" />
+    <Property Name="ElementType" Value="SqlTable" />
+    <Property Name="ParentElementName" Value="[dbo]" />
+    <Property Name="ParentElementType" Value="SqlSchema" />
+    <Property Name="NewName" Value="[MInvestmentType]" />
+  </Operation>
+</Operations>
