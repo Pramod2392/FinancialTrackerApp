@@ -1,11 +1,12 @@
 ﻿using FinancialTrackerDataAccessLibrary.Models;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace FinancialTrackerDataAccessLibrary
 {
-    public class FinancialTrackerDataAccessService
+    public class FinancialTrackerDataAccessService : IFinancialTrackerDataAccessService
     {
         private readonly FinancialTrackerDBContext _financialTrackerDBContext;
 
@@ -14,37 +15,50 @@ namespace FinancialTrackerDataAccessLibrary
             _financialTrackerDBContext = financialTrackerDBContext;
         }
 
-        public bool AddDebit(Debit debit)
+        public async Task<bool> AddDebitAsync(Debit debit)
         {
             _financialTrackerDBContext.Debits.Add(debit);
-            return _financialTrackerDBContext.SaveChanges() > 0;
+            return await _financialTrackerDBContext.SaveChangesAsync() > 0;
         }
 
-        public IEnumerable<Debit> GetAllDebits()
+        public async Task<IEnumerable<Debit>> GetAllDebitsAsync()
         {
             return _financialTrackerDBContext.Debits;
         }
 
-        public bool AddCredit(Credit credit)
+        public async Task<bool> AddCreditAsync(Credit credit)
         {
             _financialTrackerDBContext.Credits.Add(credit);
-            return _financialTrackerDBContext.SaveChanges() > 0;
+            return await _financialTrackerDBContext.SaveChangesAsync() > 0;
         }
 
-        public IEnumerable<Credit> GetAllCredits()
+        public IEnumerable<Credit> GetAllCreditsAsync()
         {
             return _financialTrackerDBContext.Credits;
         }
 
-        public bool AddSaving(Saving saving)
+        public async Task<bool> AddSavingAsync(Saving saving)
         {
             _financialTrackerDBContext.Savings.Add(saving);
-            return _financialTrackerDBContext.SaveChanges() > 0;
+            return await _financialTrackerDBContext.SaveChangesAsync() > 0;
         }
 
         public IEnumerable<Saving> GetAllSavings()
         {
             return _financialTrackerDBContext.Savings;
         }
+
+
+        public async Task<Mexpense> GetExpenseTypeAsync(string expenseName)
+        {
+            var mexpenseType = await _financialTrackerDBContext.Mexpenses.FirstOrDefaultAsync(x => x.Name == expenseName);
+            return mexpenseType;
+        }
+
+        public async Task<MsubExpense> GetSubExpenseTypeAsync(string subExpenseName)
+        {
+            var msubexpenseType = await _financialTrackerDBContext.MsubExpenses.FirstOrDefaultAsync(x => x.Name == subExpenseName);
+            return msubexpenseType;
+        }        
     }
 }
