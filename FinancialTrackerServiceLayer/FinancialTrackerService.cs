@@ -34,5 +34,10 @@ namespace FinancialTrackerServiceLayer
 
             return result;
         }
+
+        public async Task<IEnumerable<string>> GetAllExpenseAsync()
+        {
+            return await _financialTrackerDataAccessService.GetAllExpenseTypesAsync();
+        }
     }
 }

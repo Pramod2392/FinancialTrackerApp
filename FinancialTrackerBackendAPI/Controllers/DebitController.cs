@@ -9,13 +9,14 @@ namespace FinancialTrackerBackendAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class DebitController(IFinancialTrackerService financialTrackerService) : ControllerBase
+    public class DebitController(IFinancialTrackerService financialTrackerService, ILogger<DebitController> logger) : ControllerBase
     {
         private readonly IFinancialTrackerService _financialTrackerService = financialTrackerService;
+        private readonly ILogger<DebitController> _logger = logger;
 
         [HttpPost]
         [Route("/save")]
-        public async Task<IActionResult> SaveAsync(DebitSaveRequestDTO debitSaveRequestDTO)
+        public async Task<ActionResult> SaveAsync(DebitSaveRequestDTO debitSaveRequestDTO)
         {
             if (!ModelState.IsValid)
             {
@@ -30,7 +31,24 @@ namespace FinancialTrackerBackendAPI.Controllers
             }
             catch (Exception ex)
             {
-                throw;
+                _logger.LogError("Exception during Saving the expense. Exception message : {ExceptionMessage}", ex.Message);
+                return Problem(detail:$"{ex.Message}",statusCode:StatusCodes.Status500InternalServerError);                
+            }
+        }
+
+        [HttpGet]
+        [Route("/getallexpensetypes")]
+        public async Task<ActionResult<IEnumerable<string>>> GetAllExpenseTypes()
+        {
+            try
+            {
+                var expenseTypes = await _financialTrackerService.GetAllExpenseAsync();
+                return Ok(expenseTypes);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception while fetching all expense types. Exception message : {ExceptionMessage}", ex.Message);
+                return Problem(detail: ex.Message,statusCode: StatusCodes.Status500InternalServerError);
             }
         }
     }    

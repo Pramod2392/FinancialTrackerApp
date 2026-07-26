@@ -32,7 +32,7 @@ namespace FinancialTrackerDataAccessLibrary
             return await _financialTrackerDBContext.SaveChangesAsync() > 0;
         }
 
-        public IEnumerable<Credit> GetAllCreditsAsync()
+        public async Task<IEnumerable<Credit>> GetAllCreditsAsync()
         {
             return _financialTrackerDBContext.Credits;
         }
@@ -43,7 +43,7 @@ namespace FinancialTrackerDataAccessLibrary
             return await _financialTrackerDBContext.SaveChangesAsync() > 0;
         }
 
-        public IEnumerable<Saving> GetAllSavings()
+        public async Task<IEnumerable<Saving>> GetAllSavingsAsync()
         {
             return _financialTrackerDBContext.Savings;
         }
@@ -59,6 +59,12 @@ namespace FinancialTrackerDataAccessLibrary
         {
             var msubexpenseType = await _financialTrackerDBContext.MsubExpenses.FirstOrDefaultAsync(x => x.Name == subExpenseName);
             return msubexpenseType;
-        }        
+        }
+        
+        public async Task<IEnumerable<string>> GetAllExpenseTypesAsync()
+        {
+            return _financialTrackerDBContext.Mexpenses.Select(x => x.Name);
+        }
+        
     }
 }
