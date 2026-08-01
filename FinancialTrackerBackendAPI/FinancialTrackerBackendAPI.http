@@ -4,3 +4,5 @@ GET {{FinancialTrackerBackendAPI_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+GET {{FinancialTrackerBackendAPI_HostAddress}}/getallexpensetypes/
+Accept: application/json

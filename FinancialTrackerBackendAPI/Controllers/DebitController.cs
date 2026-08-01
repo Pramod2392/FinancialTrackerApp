@@ -38,7 +38,7 @@ namespace FinancialTrackerBackendAPI.Controllers
 
         [HttpGet]
         [Route("/getallexpensetypes")]
-        public async Task<ActionResult<IEnumerable<string>>> GetAllExpenseTypes()
+        public async Task<ActionResult<IEnumerable<GetAllExpenseTypeResponseDTO>>> GetAllExpenseTypes()
         {
             try
             {
@@ -51,5 +51,13 @@ namespace FinancialTrackerBackendAPI.Controllers
                 return Problem(detail: ex.Message,statusCode: StatusCodes.Status500InternalServerError);
             }
         }
+
+        //[HttpGet]
+        //[Route("/getallsubexpensebyexpenseid")]
+        //public async Task<ActionResult<IEnumerable<string>>> GetAllSubExpensesByExpenseId(int expenseId)
+        //{
+
+        //}
+
     }    
 }

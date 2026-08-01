@@ -1,15 +1,17 @@
 ﻿using FinancialTrackerDataAccessLibrary;
 using FinancialTrackerDataAccessLibrary.Models;
 using FinancialTrackerServiceLayer.DTOs;
+using MapsterMapper;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace FinancialTrackerServiceLayer
 {
-    public class FinancialTrackerService(IFinancialTrackerDataAccessService financialTrackerDataService) : IFinancialTrackerService
+    public class FinancialTrackerService(IFinancialTrackerDataAccessService financialTrackerDataService, IMapper mapper) : IFinancialTrackerService
     {
         private readonly IFinancialTrackerDataAccessService _financialTrackerDataAccessService = financialTrackerDataService;
+        private readonly IMapper _mapper = mapper;
 
         public async Task<bool> SaveExpenseAsync(DebitSaveRequestDTO debitSaveRequestDTO)
         {
@@ -35,9 +37,11 @@ namespace FinancialTrackerServiceLayer
             return result;
         }
 
-        public async Task<IEnumerable<string>> GetAllExpenseAsync()
+        public async Task<IEnumerable<GetAllExpenseTypeResponseDTO>> GetAllExpenseAsync()
         {
-            return await _financialTrackerDataAccessService.GetAllExpenseTypesAsync();
+            var allExpenseTypes =  await _financialTrackerDataAccessService.GetAllExpenseTypesAsync();
+            var getAllExpenseTypesResponse = _mapper.Map<IEnumerable<GetAllExpenseTypeResponseDTO>>(allExpenseTypes);
+            return getAllExpenseTypesResponse;
         }
     }
 }

@@ -1,3 +1,9 @@
+using FinancialTrackerServiceLayer;
+using FinancialTrackerServiceLayer.Mapper;
+using Mapster;
+using MapsterMapper;
+using System.Reflection;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -5,6 +11,14 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+var config = TypeAdapterConfig.GlobalSettings;
+config.Scan(typeof(MapsterConfig).Assembly, Assembly.GetExecutingAssembly());
+
+builder.Services.AddMapster();
+
+builder.Services.AddFinancialTrackerServiceLayerServices(builder.Configuration);
+
 
 var app = builder.Build();
 

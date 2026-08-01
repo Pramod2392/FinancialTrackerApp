@@ -5,6 +5,6 @@ namespace FinancialTrackerServiceLayer
     public interface IFinancialTrackerService
     {
         Task<bool> SaveExpenseAsync(DebitSaveRequestDTO debitSaveRequestDTO);
-        Task<IEnumerable<string>> GetAllExpenseAsync();
+        Task<IEnumerable<GetAllExpenseTypeResponseDTO>> GetAllExpenseAsync();
     }
 }
