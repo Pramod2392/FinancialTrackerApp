@@ -13,7 +13,11 @@ namespace FinancialTrackerServiceLayer.Mapper
         {            
             typeAdapterConfig.NewConfig<Mexpense, GetAllExpenseTypeResponseDTO>()
                 .Map(dest => dest.Id, src => src.Id)
-                .Map(dest => dest.ExpenseType, src => src.Name);                            
+                .Map(dest => dest.ExpenseType, src => src.Name);
+
+            typeAdapterConfig.NewConfig<MsubExpense, GetAllSubExpenseByExpenseIdResponseDTO>()
+                .Map(dest => dest.Id, src => src.Id)
+                .Map(dest => dest.SubExpense, src => src.Name);
         }
     }
 }

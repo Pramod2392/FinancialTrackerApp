@@ -7,7 +7,7 @@ using System.Net;
 
 namespace FinancialTrackerBackendAPI.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/[controller]/")]
     [ApiController]
     public class DebitController(IFinancialTrackerService financialTrackerService, ILogger<DebitController> logger) : ControllerBase
     {
@@ -15,7 +15,7 @@ namespace FinancialTrackerBackendAPI.Controllers
         private readonly ILogger<DebitController> _logger = logger;
 
         [HttpPost]
-        [Route("/save")]
+        [Route("save")]
         public async Task<ActionResult> SaveAsync(DebitSaveRequestDTO debitSaveRequestDTO)
         {
             if (!ModelState.IsValid)
@@ -37,7 +37,7 @@ namespace FinancialTrackerBackendAPI.Controllers
         }
 
         [HttpGet]
-        [Route("/getallexpensetypes")]
+        [Route("getallexpensetypes")]
         public async Task<ActionResult<IEnumerable<GetAllExpenseTypeResponseDTO>>> GetAllExpenseTypes()
         {
             try
@@ -52,12 +52,21 @@ namespace FinancialTrackerBackendAPI.Controllers
             }
         }
 
-        //[HttpGet]
-        //[Route("/getallsubexpensebyexpenseid")]
-        //public async Task<ActionResult<IEnumerable<string>>> GetAllSubExpensesByExpenseId(int expenseId)
-        //{
-
-        //}
+        [HttpGet]
+        [Route("getallsubexpensebyexpenseid/{expenseId}")]
+        public async Task<ActionResult<IEnumerable<string>>> GetAllSubExpensesByExpenseId([FromRoute] int expenseId)
+        {
+            try
+            {
+                var expenseSubTypes = await _financialTrackerService.GetAllSubExpenseByExpenseIdAsync(Convert.ToInt32(expenseId));
+                return Ok(expenseSubTypes);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($" Exception occured while fetching subexpense for the given expense id. The exception message is {ex.Message}");
+                return Problem(detail: ex.Message, statusCode: StatusCodes.Status500InternalServerError);                
+            }
+        }
 
     }    
 }

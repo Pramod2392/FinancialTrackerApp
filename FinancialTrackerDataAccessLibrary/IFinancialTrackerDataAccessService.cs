@@ -13,5 +13,6 @@ namespace FinancialTrackerDataAccessLibrary
         Task<Mexpense> GetExpenseTypeAsync(string expenseName);
         Task<MsubExpense> GetSubExpenseTypeAsync(string subExpenseName);
         Task<IEnumerable<Mexpense>> GetAllExpenseTypesAsync();
+        Task<IEnumerable<MsubExpense>> GetAllExpenseSubTypeByExpenseId(int expenseId);
     }
 }

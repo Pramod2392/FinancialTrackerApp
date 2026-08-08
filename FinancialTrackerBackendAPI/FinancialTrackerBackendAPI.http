@@ -1,4 +1,5 @@
-@FinancialTrackerBackendAPI_HostAddress = http://localhost:5286
+@FinancialTrackerBackendAPI_HostAddress = http://localhost:5286/api/debit
+@expenseId = 1
 
 GET {{FinancialTrackerBackendAPI_HostAddress}}/weatherforecast/
 Accept: application/json
@@ -6,3 +7,9 @@ Accept: application/json
 ###
 GET {{FinancialTrackerBackendAPI_HostAddress}}/getallexpensetypes/
 Accept: application/json
+
+###
+GET {{FinancialTrackerBackendAPI_HostAddress}}/getallsubexpensebyexpenseid/{{expenseId}}
+Accept: application/json
+
+###

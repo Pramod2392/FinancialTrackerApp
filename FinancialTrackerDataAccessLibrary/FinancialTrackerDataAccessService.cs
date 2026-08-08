@@ -65,6 +65,11 @@ namespace FinancialTrackerDataAccessLibrary
         {
             return await _financialTrackerDBContext.Mexpenses.ToListAsync();
         }
+
+        public async Task<IEnumerable<MsubExpense>> GetAllExpenseSubTypeByExpenseId(int expenseId)
+        {
+            return await _financialTrackerDBContext.MsubExpenses.Where(x => x.ExpenseId == expenseId).ToListAsync();
+        }
         
     }
 }

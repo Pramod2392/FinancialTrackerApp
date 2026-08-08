@@ -43,5 +43,12 @@ namespace FinancialTrackerServiceLayer
             var getAllExpenseTypesResponse = _mapper.Map<IEnumerable<GetAllExpenseTypeResponseDTO>>(allExpenseTypes);
             return getAllExpenseTypesResponse;
         }
+
+        public async Task<IEnumerable<GetAllSubExpenseByExpenseIdResponseDTO>> GetAllSubExpenseByExpenseIdAsync(int expenseId)
+        {
+            var subexpenseList = await _financialTrackerDataAccessService.GetAllExpenseSubTypeByExpenseId(expenseId);
+            var responseDTO = _mapper.Map<IEnumerable<GetAllSubExpenseByExpenseIdResponseDTO>>(subexpenseList);
+            return responseDTO;
+        }
     }
 }
