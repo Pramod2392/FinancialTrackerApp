@@ -54,7 +54,7 @@ namespace FinancialTrackerBackendAPI.Controllers
 
         [HttpGet]
         [Route("getallsubexpensebyexpenseid/{expenseId}")]
-        public async Task<ActionResult<IEnumerable<string>>> GetAllSubExpensesByExpenseId([FromRoute] int expenseId)
+        public async Task<ActionResult<IEnumerable<GetAllSubExpenseByExpenseIdResponseDTO>>> GetAllSubExpensesByExpenseId([FromRoute] int expenseId)
         {
             try
             {

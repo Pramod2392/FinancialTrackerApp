@@ -15,16 +15,10 @@ namespace FinancialTrackerServiceLayer
 
         public async Task<bool> SaveExpenseAsync(DebitSaveRequestDTO debitSaveRequestDTO)
         {
-            Task<Mexpense> expenseTypeTask =  _financialTrackerDataAccessService.GetExpenseTypeAsync(debitSaveRequestDTO.ExpenseType);
+            var expenseType = await _financialTrackerDataAccessService.GetExpenseTypeAsync(debitSaveRequestDTO.ExpenseType);
 
-            Task<MsubExpense> subexpenseTypeTask = _financialTrackerDataAccessService.GetSubExpenseTypeAsync(debitSaveRequestDTO.ExpenseSubType);
-
-            await Task.WhenAll(expenseTypeTask, subexpenseTypeTask);
-
-            Mexpense expenseType = await expenseTypeTask;
-            MsubExpense subexpenseType = await subexpenseTypeTask;
-
-
+            var subexpenseType = await _financialTrackerDataAccessService.GetSubExpenseTypeAsync(debitSaveRequestDTO.ExpenseSubType);
+            
             var result = await _financialTrackerDataAccessService.AddDebitAsync(new Debit()
             {
                 ExpenseId = expenseType.Id,

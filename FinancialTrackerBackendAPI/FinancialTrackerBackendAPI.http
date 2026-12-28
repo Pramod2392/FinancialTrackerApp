@@ -1,15 +1,25 @@
-@FinancialTrackerBackendAPI_HostAddress = http://localhost:5286/api/debit
+@FinancialTrackerBackendAPI_HostAddress = http://localhost:5286/api
+# @FinancialTrackerBackendAPI_HostAddress = http://localhost:5000/api
 @expenseId = 1
 
 GET {{FinancialTrackerBackendAPI_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
-GET {{FinancialTrackerBackendAPI_HostAddress}}/getallexpensetypes/
+GET {{FinancialTrackerBackendAPI_HostAddress}}/debit/getallexpensetypes/
 Accept: application/json
 
 ###
-GET {{FinancialTrackerBackendAPI_HostAddress}}/getallsubexpensebyexpenseid/{{expenseId}}
+GET {{FinancialTrackerBackendAPI_HostAddress}}/debit/getallsubexpensebyexpenseid/{{expenseId}}
 Accept: application/json
 
 ###
+POST {{FinancialTrackerBackendAPI_HostAddress}}/debit/save
+Content-Type: application/json
+{
+  "DebitDate":"2026-12-26",
+  "ExpenseType":"Groceries",
+  "ExpenseSubType":"DMART",
+  "Amount":100,
+  "Description":"Rameshwaram Cafe"
+}
