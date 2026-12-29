@@ -18,7 +18,7 @@ config.Scan(typeof(MapsterConfig).Assembly, Assembly.GetExecutingAssembly());
 builder.Services.AddMapster();
 
 builder.Services.AddFinancialTrackerServiceLayerServices(builder.Configuration);
-
+builder.Services.AddScoped<IRequestValidator, RequestValidator>();
 
 var app = builder.Build();
 

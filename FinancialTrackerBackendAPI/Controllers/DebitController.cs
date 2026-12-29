@@ -9,10 +9,11 @@ namespace FinancialTrackerBackendAPI.Controllers
 {
     [Route("api/[controller]/")]
     [ApiController]
-    public class DebitController(IFinancialTrackerService financialTrackerService, ILogger<DebitController> logger) : ControllerBase
+    public class DebitController(IFinancialTrackerService financialTrackerService, ILogger<DebitController> logger, IRequestValidator requestValidator) : ControllerBase
     {
         private readonly IFinancialTrackerService _financialTrackerService = financialTrackerService;
         private readonly ILogger<DebitController> _logger = logger;
+        private readonly IRequestValidator _requestValidator = requestValidator;
 
         [HttpPost]
         [Route("save")]
@@ -21,6 +22,16 @@ namespace FinancialTrackerBackendAPI.Controllers
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
+            }
+
+            if (await _requestValidator.IsExpenseTypeValid(debitSaveRequestDTO.expenseTypeId) is not true)
+            {
+                return BadRequest("Expense type is not valid");
+            }
+
+            if (await _requestValidator.IsExpenseSubTypeValid(debitSaveRequestDTO.expenseSubTypeId) is not true)
+            {
+                return BadRequest("Expense sub type is not valid");
             }
 
             try
@@ -32,7 +43,7 @@ namespace FinancialTrackerBackendAPI.Controllers
             catch (Exception ex)
             {
                 _logger.LogError("Exception during Saving the expense. Exception message : {ExceptionMessage}", ex.Message);
-                return Problem(detail:$"{ex.Message}",statusCode:StatusCodes.Status500InternalServerError);                
+                return Problem(detail: $"{ex.Message}", statusCode: StatusCodes.Status500InternalServerError);
             }
         }
 
@@ -48,7 +59,7 @@ namespace FinancialTrackerBackendAPI.Controllers
             catch (Exception ex)
             {
                 _logger.LogError("Exception while fetching all expense types. Exception message : {ExceptionMessage}", ex.Message);
-                return Problem(detail: ex.Message,statusCode: StatusCodes.Status500InternalServerError);
+                return Problem(detail: ex.Message, statusCode: StatusCodes.Status500InternalServerError);
             }
         }
 
@@ -64,9 +75,24 @@ namespace FinancialTrackerBackendAPI.Controllers
             catch (Exception ex)
             {
                 _logger.LogError($" Exception occured while fetching subexpense for the given expense id. The exception message is {ex.Message}");
-                return Problem(detail: ex.Message, statusCode: StatusCodes.Status500InternalServerError);                
+                return Problem(detail: ex.Message, statusCode: StatusCodes.Status500InternalServerError);
             }
         }
+
+        [HttpGet]
+        [Route("getalldebitswithinrange/{fromDate}/{toDate}")]
+        public ActionResult GetAllDebitsWithinRange(DateOnly fromDate, DateOnly toDate)
+        {
+            if (toDate > DateOnly.FromDateTime(DateTime.Today))
+                BadRequest("toDate cannot be a future date");
+
+            if (toDate < fromDate)
+                BadRequest("toDate cannot be less than fromDate");
+
+            return Ok();
+        }
+
+
 
     }    
 }

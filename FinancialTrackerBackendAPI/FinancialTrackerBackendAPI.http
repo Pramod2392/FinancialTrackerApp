@@ -18,8 +18,8 @@ POST {{FinancialTrackerBackendAPI_HostAddress}}/debit/save
 Content-Type: application/json
 {
   "DebitDate":"2026-12-26",
-  "ExpenseType":"Groceries",
-  "ExpenseSubType":"DMART",
-  "Amount":100,
-  "Description":"Rameshwaram Cafe"
+  "ExpenseTypeId":"3",
+  "ExpenseSubTypeId":"1",
+  "Amount":200,
+  "Description":"Cafe Coffee Day"
 }

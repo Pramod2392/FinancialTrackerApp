@@ -55,12 +55,24 @@ namespace FinancialTrackerDataAccessLibrary
             return mexpenseType;
         }
 
+        public async Task<Mexpense> GetExpenseTypeByIdAsync(int expenseId)
+        {
+            var mexpenseType = await _financialTrackerDBContext.Mexpenses.FirstOrDefaultAsync(x => x.Id == expenseId);
+            return mexpenseType;
+        }
+
         public async Task<MsubExpense> GetSubExpenseTypeAsync(string subExpenseName)
         {
             var msubexpenseType = await _financialTrackerDBContext.MsubExpenses.FirstOrDefaultAsync(x => x.Name == subExpenseName);
             return msubexpenseType;
         }
-        
+
+        public async Task<MsubExpense> GetSubExpenseTypeByIdAsync(int subExpenseId)
+        {
+            var msubexpenseType = await _financialTrackerDBContext.MsubExpenses.FirstOrDefaultAsync(x => x.Id == subExpenseId);
+            return msubexpenseType;
+        }
+
         public async Task<IEnumerable<Mexpense>> GetAllExpenseTypesAsync()
         {
             return await _financialTrackerDBContext.Mexpenses.ToListAsync();
@@ -70,6 +82,8 @@ namespace FinancialTrackerDataAccessLibrary
         {
             return await _financialTrackerDBContext.MsubExpenses.Where(x => x.ExpenseId == expenseId).ToListAsync();
         }
+
+
         
     }
 }
