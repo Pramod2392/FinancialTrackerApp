@@ -16,5 +16,6 @@ namespace FinancialTrackerDataAccessLibrary
         Task<IEnumerable<MsubExpense>> GetAllExpenseSubTypeByExpenseId(int expenseId);
         Task<Mexpense> GetExpenseTypeByIdAsync(int expenseId);
         Task<MsubExpense> GetSubExpenseTypeByIdAsync(int subExpenseId);
+        Task<IEnumerable<GetAllDebitsModel>> GetAllDebitsWithinRangeAsync(DateOnly fromDate, DateOnly toDate);
     }
 }

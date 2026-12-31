@@ -1,4 +1,5 @@
-﻿using FinancialTrackerServiceLayer.DTOs;
+﻿using FinancialTrackerDataAccessLibrary.Models;
+using FinancialTrackerServiceLayer.DTOs;
 
 namespace FinancialTrackerServiceLayer
 {
@@ -7,5 +8,6 @@ namespace FinancialTrackerServiceLayer
         Task<bool> SaveExpenseAsync(DebitSaveRequestDTO debitSaveRequestDTO);
         Task<IEnumerable<GetAllExpenseTypeResponseDTO>> GetAllExpenseAsync();
         Task<IEnumerable<GetAllSubExpenseByExpenseIdResponseDTO>> GetAllSubExpenseByExpenseIdAsync(int expenseId);
+        Task<IEnumerable<GetAllDebitsModel>> GetAllDebitsWithInRangeAsync(DateOnly fromDate, DateOnly toDate);
     }
 }

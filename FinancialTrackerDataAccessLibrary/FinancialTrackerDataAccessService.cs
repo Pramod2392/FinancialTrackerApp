@@ -84,6 +84,23 @@ namespace FinancialTrackerDataAccessLibrary
         }
 
 
-        
+        public async Task<IEnumerable<GetAllDebitsModel>> GetAllDebitsWithinRangeAsync(DateOnly fromDate, DateOnly toDate)
+        {
+            var debitsInRange = _financialTrackerDBContext.Debits.Where(x => x.CreatedDate >= fromDate.ToDateTime(TimeOnly.MinValue) &&
+                                                         x.CreatedDate <= toDate.ToDateTime(TimeOnly.MaxValue))
+                                .Select(y => new GetAllDebitsModel()
+                                {
+                                    Expense = y.Expense.Name,
+                                    SubExpense = y.SubExpense.Name,
+                                    Amount = y.Amount,
+                                    DebitDate = DateOnly.FromDateTime(y.CreatedDate),
+                                    Description = y.Description
+                                });
+                                 
+
+            return debitsInRange;
+
+        }
+
     }
 }

@@ -44,5 +44,12 @@ namespace FinancialTrackerServiceLayer
             var responseDTO = _mapper.Map<IEnumerable<GetAllSubExpenseByExpenseIdResponseDTO>>(subexpenseList);
             return responseDTO;
         }
+
+
+        public async Task<IEnumerable<GetAllDebitsModel>> GetAllDebitsWithInRangeAsync(DateOnly fromDate, DateOnly toDate)
+        {
+            var debitsInRange = await _financialTrackerDataAccessService.GetAllDebitsWithinRangeAsync(fromDate, toDate);
+            return debitsInRange;
+        }
     }
 }

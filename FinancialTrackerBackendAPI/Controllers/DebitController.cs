@@ -81,7 +81,7 @@ namespace FinancialTrackerBackendAPI.Controllers
 
         [HttpGet]
         [Route("getalldebitswithinrange/{fromDate}/{toDate}")]
-        public ActionResult GetAllDebitsWithinRange(DateOnly fromDate, DateOnly toDate)
+        public async Task<ActionResult> GetAllDebitsWithinRange(DateOnly fromDate, DateOnly toDate)
         {
             if (toDate > DateOnly.FromDateTime(DateTime.Today))
                 BadRequest("toDate cannot be a future date");
@@ -89,7 +89,9 @@ namespace FinancialTrackerBackendAPI.Controllers
             if (toDate < fromDate)
                 BadRequest("toDate cannot be less than fromDate");
 
-            return Ok();
+            var debitsInRange = await _financialTrackerService.GetAllDebitsWithInRangeAsync(fromDate, toDate);
+
+            return Ok(debitsInRange);
         }
 
 

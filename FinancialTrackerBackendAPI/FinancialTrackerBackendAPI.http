@@ -1,6 +1,8 @@
 @FinancialTrackerBackendAPI_HostAddress = http://localhost:5286/api
 # @FinancialTrackerBackendAPI_HostAddress = http://localhost:5000/api
 @expenseId = 1
+@fromDate = 2026-12-26
+@toDate = 2026-12-29
 
 GET {{FinancialTrackerBackendAPI_HostAddress}}/weatherforecast/
 Accept: application/json
@@ -23,3 +25,7 @@ Content-Type: application/json
   "Amount":200,
   "Description":"Cafe Coffee Day"
 }
+
+###
+GET {{FinancialTrackerBackendAPI_HostAddress}}/debit/getalldebitswithinrange/{{fromDate}}/{{toDate}}
+Accept: application/json
