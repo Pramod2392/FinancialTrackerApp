@@ -1,14 +1,20 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using FinancialTrackerServiceLayer.DTOs;
+﻿using FinancialTrackerDataAccessLibrary.Models;
 using FinancialTrackerServiceLayer;
+using FinancialTrackerServiceLayer.DTOs;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Identity.Web;
+using Microsoft.Identity.Web.Resource;
 using System.Net;
 
 namespace FinancialTrackerBackendAPI.Controllers
 {
     [Route("api/[controller]/")]
     [ApiController]
+    [Authorize]
+    [RequiredScope("finances.read")]
     public class DebitController(IFinancialTrackerService financialTrackerService, ILogger<DebitController> logger, IRequestValidator requestValidator) : ControllerBase
     {
         private readonly IFinancialTrackerService _financialTrackerService = financialTrackerService;
@@ -81,7 +87,7 @@ namespace FinancialTrackerBackendAPI.Controllers
 
         [HttpGet]
         [Route("getalldebitswithinrange/{fromDate}/{toDate}")]
-        public async Task<ActionResult> GetAllDebitsWithinRange(DateOnly fromDate, DateOnly toDate)
+        public async Task<ActionResult<IEnumerable<GetAllDebitsModel>>> GetAllDebitsWithinRange(DateOnly fromDate, DateOnly toDate)
         {
             if (toDate > DateOnly.FromDateTime(DateTime.Today))
                 BadRequest("toDate cannot be a future date");
