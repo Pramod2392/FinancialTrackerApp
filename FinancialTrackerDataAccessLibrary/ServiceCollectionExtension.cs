@@ -1,5 +1,4 @@
-﻿using FinancialTrackerDataAccessLibrary.Models;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -11,6 +10,7 @@ namespace FinancialTrackerDataAccessLibrary
     {
         public static void AddDataAccessLibrary(this IServiceCollection services, string connectionString)
         {
+            services.AddScoped<IFinancialTrackerDataAccessService, FinancialTrackerDataAccessService>();
             services.AddDbContext<FinancialTrackerDBContext>(options =>
                 options.UseSqlServer(connectionString));
         }

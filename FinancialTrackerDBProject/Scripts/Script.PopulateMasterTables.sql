@@ -31,16 +31,16 @@ IF (SELECT COUNT(*) FROM dbo.[MSubExpense]) = 0
 BEGIN
     INSERT INTO dbo.[MSubExpense] (Name,ExpenseId) VALUES
     ('DMART',1),
-    ('Royal Mart',1),
-    ('Halli Thota',1),
-    ('Hasiru Thota',1),
-    ('Insta Mart',1),
+    ('Royal_Mart',1),
+    ('Halli_Thota',1),
+    ('Hasiru_Thota',1),
+    ('Insta_Mart',1),
     ('Others',1),
 
     ('Petrol',2),
     ('Service',2),
     ('Repair',2),
-    ('Pollution Test',2),
+    ('Pollution_Test',2),
     ('Blow',2),
     ('Others',2),
 
@@ -55,13 +55,13 @@ BEGIN
     ('Milk',4),
     ('Curd',4),
     ('Paneer',4),
-    ('Butter Milk',4),
+    ('Butter_Milk',4),
     ('Others',4),
     
     ('Clothing',5),
     ('Ornaments',5),
-    ('Beauty Products',5),
-    ('Foot Wear',5),
+    ('Beauty_Products',5),
+    ('Foot_Wear',5),
     ('Accessories',5),
     ('Others',5),
     
@@ -69,19 +69,19 @@ BEGIN
     ('Water',6),
     ('Azure',6),
     ('Wifi',6),
-    ('OTT Subscriptions',6),
-    ('Google Subscription',6),
-    ('You Tube Subscriptions',6),
-    ('Mobile Recharge',6),
+    ('OTT_Subscriptions',6),
+    ('Google_Subscription',6),
+    ('You_Tube_Subscriptions',6),
+    ('Mobile_Recharge',6),
     ('Others',6),
     
-    ('Home Loans',7),
-    ('Vehicle Loans',7),
-    ('Personnel Loans',7),
+    ('Home_Loans',7),
+    ('Vehicle_Loans',7),
+    ('Personnel_Loans',7),
     ('Others',7),
 
-    ('Income tax',8),
-    ('Property tax',8),
+    ('Income_tax',8),
+    ('Property_tax',8),
 
     ('Medical',9),
     ('Life',9),
@@ -97,8 +97,8 @@ BEGIN
 
 
     ('Medicines',11),
-    ('Doctor Consultation',11),
-    ('Health Checkup',11),
+    ('Doctor_Consultation',11),
+    ('Health_Checkup',11),
     ('Others',11),
 
     ('Movies',12),

@@ -1,9 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using FinancialTrackerDataAccessLibrary.ModelConfigurations;
+using FinancialTrackerDataAccessLibrary.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace FinancialTrackerDataAccessLibrary.Models;
+namespace FinancialTrackerDataAccessLibrary;
 
 public partial class FinancialTrackerDBContext : DbContext
 {
@@ -34,9 +35,9 @@ public partial class FinancialTrackerDBContext : DbContext
 
     public virtual DbSet<Saving> Savings { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Data Source=localhost,1433;User ID=sa;Password=Mypassword_2392;Database=FinancialTrackerDB;Connect Timeout=30;Encrypt=True;Trust Server Certificate=True;Application Intent=ReadWrite;Multi Subnet Failover=False;Command Timeout=30;");
+        //=> optionsBuilder.UseSqlServer("Data Source=localhost,1433;User ID=sa;Password=sa123;Database=FinancialTrackerDB;Connect Timeout=30;Encrypt=True;Trust Server Certificate=True;Application Intent=ReadWrite;Multi Subnet Failover=False;Command Timeout=30;");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {        

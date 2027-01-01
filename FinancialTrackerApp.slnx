@@ -1,7 +1,9 @@
 <Solution>
+  <Project Path="FinancialTrackerBackendAPI/FinancialTrackerBackendAPI.csproj" Id="45ef7bd9-2d79-4fc8-bf33-f2a85829d4e3" />
   <Project Path="FinancialTrackerDataAccessLibrary/FinancialTrackerDataAccessLibrary.csproj" Id="a653a18c-5526-477b-ad2d-efdc4c0ed4d1" />
   <Project Path="FinancialTrackerDBProject/FinancialTrackerDBProject.sqlproj" Id="c04855ee-14c1-470f-8e4d-0bef20b1a9af">
     <Build />
     <Deploy />
   </Project>
+  <Project Path="FinancialTrackerServiceLayer/FinancialTrackerServiceLayer.csproj" Id="63e7f460-7565-4056-bc96-4ad8a7043843" />
 </Solution>
